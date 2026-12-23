@@ -22,10 +22,15 @@ public class PlayerController : MonoBehaviour
     public TextMeshPro uiTextPowerUp;
     public bool invencible = false;
 
+    [Header("Animation")]
+    public AnimatorManager animatorManager;
+
     private bool _canRun;
     private Vector3 _pos;
     private float _currentSpeed;
     private Vector3 _startPosition;
+    // Velocidade em que a animacao de corrida fica natural
+    private float _baseSpeedToAnimation = 8f;
 
     private void Awake()
     {
@@ -65,8 +70,18 @@ public class PlayerController : MonoBehaviour
         if (collision.transform.CompareTag(tagToCheckEnemy))
         {
             // Invencivel nao perde
-            if (!invencible) EndGame();
+            if (!invencible)
+            {
+                MoveBack();
+                EndGame(AnimatorManager.AnimationType.DEAD);
+            }
         }
+    }
+
+    // Vai um pouco para tras, para nao cair dentro do obstaculo
+    private void MoveBack()
+    {
+        transform.position += Vector3.back * 1.2f;
     }
 
     // Passou pela linha de chegada
@@ -78,16 +93,19 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void EndGame()
+    // Se nao passar nenhuma animacao, volta para o Idle
+    private void EndGame(AnimatorManager.AnimationType animationType = AnimatorManager.AnimationType.IDLE)
     {
         _canRun = false;
         endScreen.SetActive(true);
+        animatorManager.Play(animationType);
     }
 
     // Chamado pelo botao Jogar
     public void StartToRun()
     {
         _canRun = true;
+        animatorManager.Play(AnimatorManager.AnimationType.RUN, _currentSpeed / _baseSpeedToAnimation);
     }
 
     #region POWER UPS
@@ -100,11 +118,13 @@ public class PlayerController : MonoBehaviour
     public void PowerUpSpeedUp(float f)
     {
         _currentSpeed = f;
+        animatorManager.ChangeSpeed(_currentSpeed / _baseSpeedToAnimation);
     }
 
     public void ResetSpeed()
     {
         _currentSpeed = speed;
+        animatorManager.ChangeSpeed(_currentSpeed / _baseSpeedToAnimation);
     }
 
     public void SetInvencible(bool b)
