@@ -98,5 +98,6 @@ public class LevelManager : MonoBehaviour
         }
 
         _spawnedPieces.Clear();
+        CoinsAnimatorManager.Instance.itens.Clear();
     }
 }

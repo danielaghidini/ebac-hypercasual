@@ -1,3 +1,4 @@
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -25,6 +26,11 @@ public class PlayerController : MonoBehaviour
     [Header("Animation")]
     public AnimatorManager animatorManager;
 
+    [Header("Scale")]
+    public float scaleDuration = .5f;
+    public Ease ease = Ease.OutBack;
+    [SerializeField] private BounceHelper _bounceHelper;
+
     private bool _canRun;
     private Vector3 _pos;
     private float _currentSpeed;
@@ -46,6 +52,9 @@ public class PlayerController : MonoBehaviour
         _startPosition = transform.position;
         ResetSpeed();
         SetPowerUpText("");
+
+        // Comeca invisivel. Ele cresce quando o jogo inicia
+        transform.localScale = Vector3.zero;
     }
 
     private void Update()
@@ -107,6 +116,17 @@ public class PlayerController : MonoBehaviour
     {
         _canRun = true;
         animatorManager.Play(AnimatorManager.AnimationType.RUN, _currentSpeed / _baseSpeedToAnimation);
+
+        // O personagem cresce de 0 para 1, e as moedas vao aparecendo
+        transform.DOScale(1, scaleDuration).SetEase(ease);
+        CoinsAnimatorManager.Instance.StartAnimations();
+    }
+
+    // Chamado quando o personagem pega um power up
+    public void Bounce()
+    {
+        if (_bounceHelper != null)
+            _bounceHelper.Bounce();
     }
 
     #region POWER UPS
