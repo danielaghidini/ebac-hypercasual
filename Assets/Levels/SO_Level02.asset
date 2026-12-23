@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c544b96eeda884645a27c084088e8ff1, type: 3}
+  m_Name: SO_Level02
+  m_EditorClassIdentifier: Assembly-CSharp::LevelPieceSetup
+  artType: 1
+  levelPiecesStart:
+  - {fileID: 7475890566485282301, guid: 63388035bf6b96248a5b4173a99dee95, type: 3}
+  levelPieces:
+  - {fileID: 4478860037094731940, guid: 8b3f5f1fe2403f541a10428c2df5bd70, type: 3}
+  - {fileID: 1967065136582943825, guid: de4e4e20d9fa9d947892b9c41195213b, type: 3}
+  - {fileID: 423032277244490156, guid: be45581d55337214481c7bc412d960c4, type: 3}
+  - {fileID: 3123694096457687028, guid: 0964624397735e642998ee772982e208, type: 3}
+  - {fileID: 3080226267889173179, guid: b047af1ec1927ed4fbaba5d490328e4c, type: 3}
+  levelPiecesEnd:
+  - {fileID: 7536310497145707271, guid: dfede3ad1f5077042884d008c154b32e, type: 3}
+  piecesStartNumber: 3
+  piecesNumber: 9
+  piecesEndNumber: 1

@@ -89,6 +89,7 @@ public class PlayerController : MonoBehaviour
     {
         if (other.transform.CompareTag(tagToCheckEndLine))
         {
+            LevelManager.Instance.NextLevel();
             EndGame();
         }
     }
