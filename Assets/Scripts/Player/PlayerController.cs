@@ -26,6 +26,9 @@ public class PlayerController : MonoBehaviour
     [Header("Animation")]
     public AnimatorManager animatorManager;
 
+    [Header("VFX")]
+    public ParticleSystem vfxDeath;
+
     [Header("Scale")]
     public float scaleDuration = .5f;
     public Ease ease = Ease.OutBack;
@@ -83,6 +86,9 @@ public class PlayerController : MonoBehaviour
             {
                 MoveBack();
                 EndGame(AnimatorManager.AnimationType.DEAD);
+
+                if (vfxDeath != null)
+                    vfxDeath.Play();
             }
         }
     }
